@@ -1,0 +1,222 @@
+{
+  "scenario_id": "larger_comparison_shelter",
+  "description": "Larger synthetic shelter with five APs and ten devices. AP3 normally serves three critical devices. AP4 and AP5 serve a separate group. After AP3 fails, greedy keeps an unnecessary AP1 increase, while annealing can find a lower-power recovery.",
+  "interval_hours": 1.0,
+  "users": [
+    {
+      "user_id": "C1",
+      "x": 1.5,
+      "y": 4,
+      "critical": true,
+      "demand_mbps": 1
+    },
+    {
+      "user_id": "C2",
+      "x": 4.5,
+      "y": 3.5,
+      "critical": true,
+      "demand_mbps": 1
+    },
+    {
+      "user_id": "C3",
+      "x": 7.5,
+      "y": 4,
+      "critical": true,
+      "demand_mbps": 1
+    },
+    {
+      "user_id": "U1",
+      "x": 1,
+      "y": 0,
+      "critical": false,
+      "demand_mbps": 1
+    },
+    {
+      "user_id": "U2",
+      "x": 8,
+      "y": 0,
+      "critical": false,
+      "demand_mbps": 1
+    },
+    {
+      "user_id": "C4",
+      "x": 11,
+      "y": 4,
+      "critical": true,
+      "demand_mbps": 1
+    },
+    {
+      "user_id": "C5",
+      "x": 18,
+      "y": 4,
+      "critical": true,
+      "demand_mbps": 1
+    },
+    {
+      "user_id": "U3",
+      "x": 11,
+      "y": 0,
+      "critical": false,
+      "demand_mbps": 1
+    },
+    {
+      "user_id": "U4",
+      "x": 13,
+      "y": 0,
+      "critical": false,
+      "demand_mbps": 1
+    },
+    {
+      "user_id": "U5",
+      "x": 18,
+      "y": 0,
+      "critical": false,
+      "demand_mbps": 1
+    }
+  ],
+  "access_points": [
+    {
+      "ap_id": "AP1",
+      "x": 2,
+      "y": 2,
+      "highest_setting": "high",
+      "settings": {
+        "low": {
+          "electrical_watts": 1,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "U1"
+          ]
+        },
+        "high": {
+          "electrical_watts": 3,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "C1",
+            "C2",
+            "U1"
+          ]
+        }
+      }
+    },
+    {
+      "ap_id": "AP2",
+      "x": 7,
+      "y": 2,
+      "highest_setting": "high",
+      "settings": {
+        "low": {
+          "electrical_watts": 1,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "U2"
+          ]
+        },
+        "medium": {
+          "electrical_watts": 5,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "C1",
+            "C2",
+            "C3",
+            "U2"
+          ]
+        },
+        "high": {
+          "electrical_watts": 7,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "C1",
+            "C2",
+            "C3",
+            "U1",
+            "U2"
+          ]
+        }
+      }
+    },
+    {
+      "ap_id": "AP3",
+      "x": 4.5,
+      "y": 5.5,
+      "highest_setting": "high",
+      "settings": {
+        "low": {
+          "electrical_watts": 3,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "C1",
+            "C2",
+            "C3"
+          ]
+        },
+        "high": {
+          "electrical_watts": 5,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "C1",
+            "C2",
+            "C3",
+            "U1",
+            "U2"
+          ]
+        }
+      }
+    },
+    {
+      "ap_id": "AP4",
+      "x": 12,
+      "y": 2,
+      "highest_setting": "high",
+      "settings": {
+        "low": {
+          "electrical_watts": 1,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "C4",
+            "U3",
+            "U4"
+          ]
+        },
+        "high": {
+          "electrical_watts": 2,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "C4",
+            "C5",
+            "U3",
+            "U4",
+            "U5"
+          ]
+        }
+      }
+    },
+    {
+      "ap_id": "AP5",
+      "x": 17,
+      "y": 2,
+      "highest_setting": "high",
+      "settings": {
+        "low": {
+          "electrical_watts": 1,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "C5",
+            "U5"
+          ]
+        },
+        "high": {
+          "electrical_watts": 2,
+          "capacity_mbps": 3,
+          "covered_user_ids": [
+            "C4",
+            "C5",
+            "U3",
+            "U4",
+            "U5"
+          ]
+        }
+      }
+    }
+  ]
+}
